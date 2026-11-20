@@ -2,7 +2,9 @@
 After=powertop.service
 
 [Service]
+Type=oneshot
 ExecStart=find /sys/class/input/ -lname '*usb*' -exec sh -c 'for i;do echo on>"$i/power/control";done' _ {} +
+ExecStart=sh -c 'for ss in /sys/class/input/*/device/firmware_node/physical_node/device/subsystem;do if test "$ss" -ef /sys/bus/usb;then echo on >"$${ss%%/subsystem}/power/control";fi;done'
 
 [Install]
 WantedBy=powertop.service
