@@ -10,4 +10,4 @@ ExecStop=/usr/sbin/ipset flush
 ExecStop=/usr/sbin/ipset destroy
 
 [Install]
-WantedBy=multi-user.service
+WantedBy=multi-user.target
